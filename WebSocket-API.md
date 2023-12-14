@@ -95,11 +95,11 @@ let channel = clientSocket.subscribe(viewChannelName);
 The format of the `viewChannelName` is this:
 
 ```js
-${channelPrefix}${this.view}(${viewPrimaryParamsString}):${this.type}
+`${channelPrefix}${this.view}(${viewPrimaryParamsString}):${this.type}`
 ```
 
 So, for example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `viewChannelName` to use would be:
 
 ```js
-crud>categoryView({\"categoryName\":\"Electronics\"}):Product
+"crud>categoryView({\"categoryName\":\"Electronics\"}):Product"
 ```
