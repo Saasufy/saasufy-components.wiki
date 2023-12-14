@@ -21,13 +21,13 @@ The format of the `queryObject` for various operations is shown below.
 ```json
 {
     "action": "read",
-    "type": "Model",
+    "type": "Product",
     "offset": 0,
-    "view": "accountCustomPositionView",
+    "view": "categoryView",
     "viewParams": {
-        "accountId": "180fe989-f09b-489d-a74a-fcaf694fb798"
+        "categoryName": "Electronics"
     },
-    "pageSize": 100
+    "pageSize": 10
 }
 ```
 
