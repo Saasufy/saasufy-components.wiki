@@ -4,11 +4,11 @@
 
 Saasufy exposes a powerful WebSocket API which allows you to integrate with your Saasufy service in complex ways; it supports CRUD operations and subscriptions for data changes. This API can be used to build custom components which interact with Saasufy data or to integrate with third-party services.
 
+The Saasufy WebSocket CRUD API and Subscribe API are implemented on top of the SocketCluster protocol.
+It is recommended to use the `socketcluster-client` library: http://npmjs.org/socketcluster-client
+
 ## CRUD API
 
-The Saasufy WebSocket CRUD API is implemented on top of the SocketCluster protocol.
-
-It is recommended to use the `socketcluster-client` library: http://npmjs.org/socketcluster-client
 All CRUD operations can be invoked on a client socket like this:
 
 ```js
@@ -82,4 +82,24 @@ The format of the `queryObject` for various operations is shown below.
     "id": "2201ec45-1c7c-4a5f-8432-1015b7fc4b92",
     "field": "qty"
 }
+```
+
+## Subscribe API
+
+All subscribe operations can be invoked on a client socket like this:
+
+```js
+let channel = clientSocket.subscribe(viewChannelName);
+```
+
+The format of the `viewChannelName` is this:
+
+```js
+${channelPrefix}${this.view}(${viewPrimaryParamsString}):${this.type}
+```
+
+So, for example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `viewChannelName` to use would be:
+
+```js
+crud>categoryView({\"categoryName\":\"Electronics\"}):Product
 ```
