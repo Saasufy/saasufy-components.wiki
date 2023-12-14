@@ -121,7 +121,7 @@ The format of the `channelName` is this:
 `crud>${viewName}(${viewPrimaryParamsString}):${modelType}`
 ```
 
-So, for example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `channelName` to use would be:
+For example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `channelName` to use would be:
 
 ```js
 'crud>categoryView({"categoryName":"Electronics"}):Product'
@@ -135,7 +135,7 @@ The format of the `channelName` is this:
 `crud>${modelType}/${modelId}/${modelField}`
 ```
 
-So, for example, to subscribe to changes to the `name` field of a `Product` with ID `a3647d32-1aa2-4332-b8bb-8f3c84648cfa`, the `channelName` to use would be:
+For example, to subscribe to changes to the `name` field of a `Product` with ID `a3647d32-1aa2-4332-b8bb-8f3c84648cfa`, the `channelName` to use would be:
 
 ```js
 'crud>Product/a3647d32-1aa2-4332-b8bb-8f3c84648cfa/name'
