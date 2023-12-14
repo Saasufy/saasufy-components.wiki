@@ -74,6 +74,19 @@ The format of the `queryObject` for various operations is shown below.
 }
 ```
 
+### Update multiple model fields
+```json
+{
+    "action": "update",
+    "type": "Product",
+    "id": "2201ec45-1c7c-4a5f-8432-1015b7fc4b92",
+    "value": {
+      "name": "Pixel 7",
+      "qty": 3
+    }
+}
+```
+
 ### Delete model field
 ```json
 {
