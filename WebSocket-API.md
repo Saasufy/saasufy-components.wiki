@@ -89,17 +89,41 @@ The format of the `queryObject` for various operations is shown below.
 All subscribe operations can be invoked on a client socket like this:
 
 ```js
-let channel = clientSocket.subscribe(viewChannelName);
+let channel = clientSocket.subscribe(channelName);
 ```
 
-The format of the `viewChannelName` is this:
+Changes can be consumed like this:
 
 ```js
-`${channelPrefix}${this.view}(${viewPrimaryParamsString}):${this.type}`
+for await (let data of channel) {
+  // data represents the change object.
+}
 ```
 
-So, for example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `viewChannelName` to use would be:
+### View changes
+
+The format of the `channelName` is this:
+
+```js
+`crud>${viewName}(${viewPrimaryParamsString}):${modelType}`
+```
+
+So, for example, to subscribe to changes to the `categoryView` of the `Product` collection, with the view params `{ categoryName: 'Electronics' }`, the `channelName` to use would be:
 
 ```js
 "crud>categoryView({\"categoryName\":\"Electronics\"}):Product"
+```
+
+### Field changes
+
+The format of the `channelName` is this:
+
+```js
+`crud>${modelType}/${modelId}/${modelField}`
+```
+
+So, for example, to subscribe to changes to the `name` field of a `Product` with ID `a3647d32-1aa2-4332-b8bb-8f3c84648cfa`, the `channelName` to use would be:
+
+```js
+"crud>Product/a3647d32-1aa2-4332-b8bb-8f3c84648cfa/name"
 ```
