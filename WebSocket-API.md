@@ -14,7 +14,6 @@ import {
   create as createSocket
 } from 'https://saasufy.com/node_modules/socketcluster-client/socketcluster-client.min.js';
 
-// Create the client socket
 // Change the path with that of your own service
 let clientSocket = createSocket({
   hostname: 'saasufy.com',
