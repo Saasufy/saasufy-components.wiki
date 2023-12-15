@@ -7,6 +7,20 @@ Saasufy exposes a powerful WebSocket API which allows you to integrate with your
 The Saasufy WebSocket CRUD API and Subscribe API are implemented on top of the SocketCluster protocol.
 It is recommended to use the `socketcluster-client` library: http://npmjs.org/socketcluster-client
 
+You can connect a SocketCluster client socket to your Saasufy service like this:
+```js
+// The the script URL/path may differ depending on your setup
+import { create as createSocket } from 'https://saasufy.com/node_modules/socketcluster-client/socketcluster-client.min.js';
+
+// Create the client socket
+let clientSocket = createSocket({
+  hostname: 'saasufy.com',
+  port: 443,
+  secure: 'true',
+  path: '/sid8001/socketcluster/'
+});
+```
+
 ## CRUD API
 
 All CRUD operations can be invoked on a client socket like this:
