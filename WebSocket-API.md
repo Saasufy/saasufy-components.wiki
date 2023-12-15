@@ -18,7 +18,8 @@ import {
 let clientSocket = createSocket({
   hostname: 'saasufy.com',
   port: 443,
-  secure: 'true',
+  secure: true,
+  // Change this with the path of your own service
   path: '/sid8001/socketcluster/'
 });
 ```
