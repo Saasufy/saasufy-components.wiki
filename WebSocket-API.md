@@ -15,11 +15,11 @@ import {
 } from 'https://saasufy.com/node_modules/socketcluster-client/socketcluster-client.min.js';
 
 // Create the client socket
+// Change the path with that of your own service
 let clientSocket = createSocket({
   hostname: 'saasufy.com',
   port: 443,
   secure: true,
-  // Change this with the path of your own service
   path: '/sid8001/socketcluster/'
 });
 ```
