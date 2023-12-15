@@ -10,7 +10,9 @@ It is recommended to use the `socketcluster-client` library: http://npmjs.org/so
 You can connect a SocketCluster client socket to your Saasufy service like this:
 ```js
 // The the script URL/path may differ depending on your setup
-import { create as createSocket } from 'https://saasufy.com/node_modules/socketcluster-client/socketcluster-client.min.js';
+import {
+  create as createSocket
+} from 'https://saasufy.com/node_modules/socketcluster-client/socketcluster-client.min.js';
 
 // Create the client socket
 let clientSocket = createSocket({
