@@ -143,6 +143,8 @@ For example, to subscribe to changes to the `categoryView` of the `Product` coll
 'crud>categoryView({"categoryName":"Electronics"}):Product'
 ```
 
+If there are multiple view params, they must be specified in alphabetical order based on the property name.
+
 ### Field changes
 
 The format of the `channelName` is this:
