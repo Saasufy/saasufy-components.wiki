@@ -59,6 +59,7 @@ The format of the `queryObject` for various operations is shown below.
     }
 }
 ```
+An optional `id` field can be specified as part of the `value` object. If it is not specified, then the `id` will be created automatically by Saasufy.
 
 ### Delete model instance
 ```json
