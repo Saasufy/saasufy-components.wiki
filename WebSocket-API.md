@@ -46,8 +46,7 @@ The format of the `queryObject` for various operations is shown below.
     "pageSize": 10
 }
 ```
-
-Collection/view APIs return a response object with `data` and `isLastPage` properties. The `data` property holds an array of IDs - The recommended approach to use this API is to load the list of IDs and then fetch individual properties on demand. The Saasufy service uses lightweight WebSocket frames and caches resources on the back end so it's acceptable to make a large number of small requests for individual fields.
+This API returns a response object with `data` and `isLastPage` properties. The `data` property holds an array of IDs - The recommended approach is to load the list of IDs and then fetch individual properties on demand. The Saasufy service uses lightweight WebSocket frames and caches resources on the back end so it's acceptable to make a relatively large number of requests for individual fields.
 
 ### Create model instance
 ```json
@@ -81,6 +80,7 @@ An optional `id` field can be specified as part of the `value` object. If it is 
     "field": "name"
 }
 ```
+The `field` property can be omitted to read the entire resource object with all available fields.
 
 ### Update model field
 ```json
