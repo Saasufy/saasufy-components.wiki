@@ -4,8 +4,6 @@
 
 Saasufy exposes a powerful WebSocket API which allows you to integrate with your Saasufy service in complex ways; it supports CRUD operations and subscriptions for data changes. This API can be used to build custom components which interact with Saasufy data or to integrate with third-party services.
 
-Collection/view APIs return a response object with `data` and `isLastPage` properties. The `data` property holds an array of IDs - The recommended approach to use this API is to load the list of IDs and then fetch individual properties on demand. The Saasufy service uses lightweight WebSocket frames and caches resources on the back end so it's acceptable to make a large number of small requests for individual fields.
-
 The Saasufy WebSocket CRUD API and Subscribe API are implemented on top of the SocketCluster protocol.
 It is recommended to use the `socketcluster-client` library: http://npmjs.org/socketcluster-client
 
@@ -48,6 +46,8 @@ The format of the `queryObject` for various operations is shown below.
     "pageSize": 10
 }
 ```
+
+Collection/view APIs return a response object with `data` and `isLastPage` properties. The `data` property holds an array of IDs - The recommended approach to use this API is to load the list of IDs and then fetch individual properties on demand. The Saasufy service uses lightweight WebSocket frames and caches resources on the back end so it's acceptable to make a large number of small requests for individual fields.
 
 ### Create model instance
 ```json
