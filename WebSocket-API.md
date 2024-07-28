@@ -73,7 +73,7 @@ An optional `id` field can be specified as part of the `value` object. If it is 
     }
 }
 ```
-By default, for efficiency reasons, change notifications related to a specific CRUD action are not sent to the socket which initiated the action. In order to receive such notifications, you should specify a top level `publisherId` property to the object. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification. It can be used to identify where the action originated.
+By default, for efficiency reasons, change notifications related to a specific CRUD action are not sent to the socket which initiated the action. In order to receive such notifications, you should add a top level `publisherId` property to the object. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification. It can be used to identify where the action originated.
 
 ### Delete model instance
 ```json
@@ -83,7 +83,7 @@ By default, for efficiency reasons, change notifications related to a specific C
     "id": "2201ec45-1c7c-4a5f-8432-1015b7fc4b92"
 }
 ```
-In order to receive change notifications back from the client socket which initiated an action, you should specify a top level `publisherId` property to the object above. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification.
+In order to receive change notifications back from the client socket which initiated an action, you should add a top level `publisherId` property to the object above. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification.
 
 ### Read model field
 ```json
@@ -106,7 +106,7 @@ The `field` property can be omitted to read the entire resource object with all 
     "value": "Pixel 7"
 }
 ```
-In order to receive change notifications back from the client socket which initiated an action, you should specify a top level `publisherId` property to the object above. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification.
+In order to receive change notifications back from the client socket which initiated an action, you should add a top level `publisherId` property to the object above. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification.
 
 ### Update multiple model fields
 ```json
