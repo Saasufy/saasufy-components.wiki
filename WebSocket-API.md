@@ -70,6 +70,7 @@ An optional `id` field can be specified as part of the `value` object. If it is 
     "id": "2201ec45-1c7c-4a5f-8432-1015b7fc4b92"
 }
 ```
+By default, for efficiency reasons, change notifications related to a specific CRUD action are not sent to the socket which initiated the action. In order to receive notifications of an action on the same client socket which initiated it, you should add a top level `publisherId` property to the object. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification - It can be used to identify where the action originated.
 
 ### Read model field
 ```json
@@ -92,6 +93,7 @@ The `field` property can be omitted to read the entire resource object with all 
     "value": "Pixel 7"
 }
 ```
+By default, for efficiency reasons, change notifications related to a specific CRUD action are not sent to the socket which initiated the action. In order to receive notifications of an action on the same client socket which initiated it, you should add a top level `publisherId` property to the object. It should be a string of length between 1 and 50 characters. The `publisherId` will be sent to the origin client socket alongside the change notification - It can be used to identify where the action originated.
 
 ### Update multiple model fields
 ```json
